@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this software or formalization, please cite it as below."
+type: software
+title: "ORB-PHYS-78 (ARXC-30110): Self-Dual Potts Strip Partition-Function-Zero Accumulation Locus and Lean 4 Formalization"
+authors:
+  - alias: "sntntHb"
+repository-code: "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+url: "https://github.com/sntntHb/orb-phys-78-potts-strip-zeros"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-01"
+keywords:
+  - potts-model
+  - partition-function-zeros
+  - temperley-lieb-algebra
+  - self-dual-strips
+  - gershgorin-disks
+  - lean4
+  - formal-verification
+  - orb-phys-78
+  - arxc-30110
+references:
+  - type: article
+    title: "Structure of the Partition Function Zero Accumulation Locus for the Potts Model on Self-Dual Strip Lattices"
+    authors:
+      - family-names: Chang
+        given-names: Shu-Chiuan
+      - family-names: Shrock
+        given-names: Robert
+  - type: article
+    title: "Transfer matrices and partition-function zeros for antiferromagnetic Potts models"
+    authors:
+      - family-names: Jacobsen
+        given-names: Jesper Lykke
+      - family-names: Salas
+        given-names: Jesus

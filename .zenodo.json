@@ -1,0 +1,23 @@
+{
+  "title": "ORB-PHYS-78 (ARXC-30110): Self-Dual Potts Strip Partition-Function-Zero Accumulation Locus and Lean 4 Formalization",
+  "upload_type": "software",
+  "description": "Formal Lean 4.36.0 proofs and pure-stdlib Python verifications addressing OpenProblemBench ORB-PHYS-78 (ARXC-30110): resolves Question (b) for both odd (Ly=5, Gershgorin-certified) and even (Ly=6) self-dual square-lattice Potts strips on Q < 0, and establishes universal arbitrary-width Lean 4 theorems for Temperley-Lieb reflection factorization T = H^2, exact (2Ly+1)-periodicity and unit-modulus eigenvalues at v = -2 (Q = 4), the d = Ly 2x2 Chebyshev sector and Beraha crossings, exact amplitude zeros kappa^(d)(Q), complete Ly = 1 negative-ray conjugate degeneracy, and root-free Gershgorin disk inclusion over any ordered commutative ring (SelfDualPottsStrip.lean: 4,720 lines, 342 audited declarations, zero external imports, zero sorry).",
+  "creators": [
+    {
+      "name": "sntntHb",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Potts model",
+    "partition function zeros",
+    "Temperley-Lieb algebra",
+    "self-dual lattice",
+    "Gershgorin theorem",
+    "formal verification",
+    "Lean 4",
+    "ORB-PHYS-78",
+    "ARXC-30110"
+  ]
+}
