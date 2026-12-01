@@ -747,21 +747,18 @@ def suite4_negative_q_crossings_both_parities() -> None:
 def suite5_positive_real_and_neg_ray_parity() -> None:
     print("[Suite 5] Checking v > 0 Perron-Frobenius gap & v < -2 odd/even parity...")
     for Ly in range(1, 6):
-        N = 2 * Ly + 1
-        st1 = gen_link_states(N, 1)
-        perm1 = rev_perm(N, st1)
-        ops1 = [tl_action_sparse(st1, i, 2.0) for i in range(N - 1)]
-        res1 = arnoldi_with_residuals(N, ops1, perm1, len(st1), k=min(24, len(st1)), warm=50)
-        assert res1[0][0] > res1[1][0] + 1e-6 and res1[0][1].imag < 1e-10 and res1[0][1].real > 0
-    # Check v=-4.0 on Ly=1..5: odd Ly has complex-conjugate top pair, even Ly has unique positive real top eigenvalue
-    for Ly in range(1, 6):
         Hc, dim = build_H_poly_coeffs(Ly, 1)
-        _, T = qr_schur(eval_H(Hc, -4.0))
-        lams = sorted([T[i][i] ** 2 for i in range(dim)], key=lambda z: -abs(z))
+        # Check v = 2.0 (v > 0): strict Perron-Frobenius gap and unique positive real dominant eigenvalue
+        _, T_pos = qr_schur(eval_H(Hc, 2.0))
+        lams_pos = sorted([T_pos[i][i] ** 2 for i in range(dim)], key=lambda z: -abs(z))
+        assert abs(lams_pos[0]) > abs(lams_pos[1]) + 1e-6 and abs(lams_pos[0].imag) < 1e-10 and lams_pos[0].real > 0
+        # Check v = -4.0: odd Ly has complex-conjugate top pair, even Ly has unique positive real top eigenvalue
+        _, T_neg = qr_schur(eval_H(Hc, -4.0))
+        lams_neg = sorted([T_neg[i][i] ** 2 for i in range(dim)], key=lambda z: -abs(z))
         if Ly % 2 == 1:
-            assert abs(abs(lams[0]) - abs(lams[1])) < 1e-9 and abs(lams[0].imag) > 0.1
+            assert abs(abs(lams_neg[0]) - abs(lams_neg[1])) < 1e-9 and abs(lams_neg[0].imag) > 0.1
         else:
-            assert abs(lams[0]) > abs(lams[1]) + 0.05 and abs(lams[0].imag) < 1e-9 and lams[0].real > 0
+            assert abs(lams_neg[0]) > abs(lams_neg[1]) + 0.05 and abs(lams_neg[0].imag) < 1e-9 and lams_neg[0].real > 0
     print("  [PASS] v > 0 strict PF gap and v = -4 odd/even parity verified for Ly=1..5.")
 
 

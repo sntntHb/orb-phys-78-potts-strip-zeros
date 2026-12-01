@@ -30,7 +30,7 @@ jobs:
 
       - name: Static scan, zero-warning build, & nonce-signed axiom audit
         run: |
-          python3 - <<'PY'
+          python3 -u - <<'PY'
           import os, pathlib, re, secrets, subprocess
 
           src_path = pathlib.Path("SelfDualPottsStrip.lean")
@@ -76,16 +76,18 @@ jobs:
             IO.println s!"AXIOM_AUDIT_OK {nonce} decls={{cnt}}"
           '''
           audit_path = pathlib.Path("AuditTmp.lean")
-          audit_path.write_text("\n".join(line[10:] if line.startswith("          ") else line for line in audit.splitlines()) + "\n", encoding="utf-8")
+          audit_path.write_text(audit, encoding="utf-8")
           try:
               env = dict(os.environ)
               env["LEAN_PATH"] = "."
               r2 = subprocess.run(["lean", "AuditTmp.lean"], env=env, capture_output=True, text=True)
-              print(r2.stdout.strip())
+              print(f"audit_rc={r2.returncode}")
+              if r2.stdout.strip():
+                  print(r2.stdout.strip())
               if r2.stderr.strip():
                   print(r2.stderr.strip())
               if r2.returncode != 0 or f"AXIOM_AUDIT_OK {nonce}" not in r2.stdout:
-                  raise SystemExit("Axiom audit failed")
+                  raise SystemExit(f"Axiom audit failed (rc={r2.returncode})")
           finally:
               audit_path.unlink(missing_ok=True)
               pathlib.Path("SelfDualPottsStrip.olean").unlink(missing_ok=True)
