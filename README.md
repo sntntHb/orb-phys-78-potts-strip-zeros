@@ -1,4 +1,8 @@
 # ORB-PHYS-78 (ARXC-30110): Self-Dual Potts Strip Partition-Function-Zero Accumulation Locus (Chang–Shrock Conjecture)
+[![Verify Lean 4](https://github.com/sntntHb/orb-phys-78-potts-strip-zeros/actions/workflows/verify.yml/badge.svg)](https://github.com/sntntHb/orb-phys-78-potts-strip-zeros/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24776981.svg)](https://doi.org/10.5281/zenodo.24776981)
+[![Concept DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24776980.svg)](https://doi.org/10.5281/zenodo.24776980)
+
 
 This repository contains the pure **Lean 4 (`v4.36.0`)** formalization ([`SelfDualPottsStrip.lean`](SelfDualPottsStrip.lean)) and pure-stdlib **Python verification suite** ([`verify_all.py`](verify_all.py)) addressing **OpenProblemBench ORB-PHYS-78** (within `ARXC-30110`, *Arbitrary-width structure of the Potts partition-function-zero accumulation locus on self-dual square-lattice strips*).
 
